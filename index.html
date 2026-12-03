@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1b1b2f;font-family:system-ui}
+.k{width:min(320px,94vw);background:#162447;padding:1rem;border-radius:12px}#d{background:#0d1b2a;color:#9be564;font:2rem monospace;text-align:right;padding:1rem;border-radius:8px;min-height:3.6rem;overflow:hidden}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.8rem}button{padding:1rem;font-size:1.2rem;border:0;border-radius:8px;background:#1f4068;color:#fff;cursor:pointer}
+button.o{background:#e43f5a}button.w{grid-column:span 2}button:active{transform:scale(.95)}button:focus-visible{outline:3px solid #9be564}</style></head><body>
+<div class="k"><div id="d" aria-live="polite">0</div><div class="g" id="g"></div></div>
+<script>var d=document.getElementById('d'),e='';
+'C,⌫,%,/,7,8,9,*,4,5,6,-,1,2,3,+,0,.,='.split(',').forEach(function(k){var b=document.createElement('button');b.textContent=k;
+if('/*-+='.includes(k))b.className='o';if(k=='0')b.className='w';b.onclick=function(){p(k)};document.getElementById('g').append(b)});
+function p(k){if(k=='C')e='';else if(k=='⌫')e=e.slice(0,-1);else if(k=='='){
+if(!/^[0-9+\-*/.%() ]+$/.test(e))return;try{var v=Function('"use strict";return ('+e.replace(/(\d+\.?\d*)%/g,'($1/100)')+')')();e=isFinite(v)?String(+v.toFixed(8)):'Error'}catch(x){e='Error'}}
+else{if(e=='Error')e='';e+=k}d.textContent=e||'0'}
+document.onkeydown=function(x){if(x.key=='Enter')p('=');else if(x.key=='Backspace')p('⌫');else if(x.key=='Escape')p('C');else if(/^[0-9+\-*/.%]$/.test(x.key))p(x.key)}</script></body></html>
